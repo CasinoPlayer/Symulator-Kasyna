@@ -9,6 +9,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -33,4 +35,18 @@ public interface WalletTransactionRepository extends JpaRepository<WalletTransac
     Optional<BigDecimal> sumAmountByType(@Param("type") TransactionType type);
 
     long countByWalletIdAndType(Long walletId, TransactionType type);
+
+    /**
+     * LAB 04, P3: obrót portfeli w okresie od {@code since} (włącznie) do {@code until} (bez tej chwili), od
+     * największej sumy. Dzięki temu dwa kolejne okresy nie policzą tej samej transakcji dwa razy.
+     * Aliasy po {@code as} odpowiadają getterom projekcji {@link TransactionTurnover}.
+     */
+    @Query("""
+            select t.type as transactionType, count(t) as transactionCount, sum(t.amount) as totalAmount
+            from WalletTransaction t
+            where t.createdAt >= :since and t.createdAt < :until
+            group by t.type
+            order by sum(t.amount) desc
+            """)
+    List<TransactionTurnover> findTurnover(@Param("since") Instant since, @Param("until") Instant until);
 }
