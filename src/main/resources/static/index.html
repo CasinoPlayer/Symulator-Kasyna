@@ -289,6 +289,11 @@
                   w <code>application.properties</code>): co godzinę migawka gospodarki kasyna w logu
                   (<code>EconomySnapshotJob</code>) i sprzątanie kluczy <code>Idempotency-Key</code> starszych niż doba
                   (<code>IdempotencyKeyCleanup</code>). W profilu <code>demo</code> migawka co minutę.</p></li>
+              <li><span class="timeline__tag">LAB 04</span>
+                <p>Odpowiedzi na pytania inwestora jako zapytania repozytoriów: rundy na automatach o podanej zmienności
+                  (zapytanie pochodne przez relację), gracze z wygraną podanego poziomu (<code>@Query</code> z <code>join</code>
+                  i <code>distinct</code>) oraz obrót portfeli w podanym okresie (<code>group by</code> z projekcją
+                  <code>TransactionTurnover</code>). Każde zapytanie sprawdza test <code>@DataJpaTest</code>.</p></li>
             </ol>
             <p class="muted">Wszystko działa: testy i reguły projektu są zielone w GitHub Actions. Na kolejnych laboratoriach dopisujemy tu kolejne punkty.</p>
           </article>
